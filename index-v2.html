@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kovela — AI Digital Teaching &amp; Graphics Design Studio</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-dark: #0f172a;
+      --bg-dark-soft: #1e293b;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #e2e8f0;
+      --brand-primary: #2563eb;
+      --brand-primary-hover: #1d4ed8;
+      --brand-accent: #0ea5e9;
+      --brand-secondary: #10b981;
+      --border-subtle: #e2e8f0;
+      --danger: #ef4444;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Secondary Top Utility Bar */
+    .secondary-nav {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-size: 0.82rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .secondary-nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 38px;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 6px 0;
+    }
+
+    .secondary-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .secondary-links a:hover {
+      color: var(--brand-accent);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #a7f3d0;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--brand-secondary);
+      display: inline-block;
+    }
+
+    /* Primary Header Navigation */
+    .primary-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .primary-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 20px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      color: var(--bg-dark);
+      flex-shrink: 0;
+    }
+
+    .primary-menu {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .primary-menu > a:hover,
+    .primary-menu > a.active-link {
+      color: var(--brand-primary);
+      font-weight: 600;
+    }
+
+    /* Clickable Dropdown Menu */
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .dropdown-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eff6ff;
+      color: var(--brand-primary);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .dropdown-toggle:hover,
+    .dropdown-toggle[aria-expanded="true"] {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 230px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 8px;
+      z-index: 300;
+    }
+
+    .dropdown-menu.open {
+      display: block;
+    }
+
+    .dropdown-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-main);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .dropdown-menu a:hover {
+      background: #eff6ff;
+      color: var(--brand-primary);
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 6px 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background-color: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-main);
+      background-color: #f1f5f9;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-main);
+      background: #f1f5f9;
+    }
+
+    .btn-danger {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .btn-danger:hover {
+      background-color: #fecaca;
+    }
+
+    .btn-whatsapp {
+      background-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #15803d;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px 20px 24px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-md);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 10px 4px;
+      font-weight: 500;
+      color: var(--text-main);
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    /* SPA Page Views */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    /* Subpage Header Banner */
+    .page-banner {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 52px 0;
+    }
+
+    .page-banner h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      letter-spacing: -0.02em;
+    }
+
+    .page-banner p {
+      margin: 0;
+      color: #cbd5e1;
+      max-width: 680px;
+      font-size: 1.05rem;
+    }
+
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: #93c5fd;
+      margin-bottom: 12px;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 64px;
+      background: radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.12), transparent 40%),
+                  radial-gradient(circle at 10% 80%, rgba(37, 99, 235, 0.08), transparent 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+      color: var(--bg-dark);
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin: 0 0 28px;
+      max-width: 560px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .trust-row {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Interactive Studio Preview Card */
+    .studio-preview {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .studio-topbar {
+      background: var(--bg-dark);
+      color: #e2e8f0;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #475569;
+    }
+
+    .window-dots span:nth-child(1) { background: #ef4444; }
+    .window-dots span:nth-child(2) { background: #f59e0b; }
+    .window-dots span:nth-child(3) { background: #10b981; }
+
+    .studio-body {
+      padding: 20px;
+      background: #f1f5f9;
+    }
+
+    .canvas-mock {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px dashed #94a3b8;
+      padding: 24px;
+      text-align: center;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .layer-strip {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .layer-chip {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-alt {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      max-width: 660px;
+      margin: 0 auto 44px;
+      text-align: center;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+      color: var(--bg-dark);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: var(--bg-dark);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .badge-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #eff6ff;
+      color: var(--brand-primary);
+      font-weight: 800;
+      margin-bottom: 14px;
+      font-size: 1.1rem;
+    }
+
+    .legal-content {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .legal-content h2 {
+      margin-top: 28px;
+      margin-bottom: 8px;
+      font-size: 1.3rem;
+      color: var(--bg-dark);
+    }
+
+    .legal-content h2:first-child {
+      margin-top: 0;
+    }
+
+    .legal-content p, .legal-content li {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Brand Identity Showcase */
+    .swatch-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .swatch-color {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    /* Logged-in Dashboard Banner */
+    .dashboard-panel {
+      display: none;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .dashboard-panel.active {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-main);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .form-feedback {
+      font-size: 0.88rem;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    .form-feedback.error { color: var(--danger); }
+    .form-feedback.success { color: #059669; }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 9px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--bg-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--bg-dark);
+      color: #cbd5e1;
+      padding: 56px 0 28px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+
+    .footer h4 {
+      color: #ffffff;
+      margin: 0 0 14px;
+      font-size: 0.95rem;
+    }
+
+    .footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer li {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .footer a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .grid-3, .grid-2, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .primary-menu, .nav-actions {
+        display: none;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+      .legal-content {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Secondary Menu (Top Utility Bar) -->
+  <div class="secondary-nav">
+    <div class="container secondary-nav-inner">
+      <div class="secondary-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#terms">Terms of Service</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="secondary-links">
+        <span class="status-pill"><span class="status-dot"></span> AI Studio API Operational</span>
+        <a href="https://wa.me/2349122918163" target="_blank" rel="noopener noreferrer">WhatsApp: @covelacare</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Header & Functional Clickable Dropdown Menu -->
+  <header class="primary-header">
+    <div class="container primary-nav-inner">
+      <a href="#home" class="brand-link" aria-label="Kovela Home">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kovela logo mark">
+          <rect width="40" height="40" rx="10" fill="#0F172A"/>
+          <path d="M12 10H16.5V19L24.5 10H30L21.5 19.5L30.5 30H24.5L16.5 20.5V30H12V10Z" fill="#FFFFFF"/>
+          <circle cx="29" cy="11" r="3.5" fill="#0EA5E9"/>
+        </svg>
+        <span>Kovela</span>
+      </a>
+
+      <nav class="primary-menu" aria-label="Primary Navigation">
+        <!-- Clickable Dropdown Button -->
+        <div class="nav-dropdown" id="mainDropdown">
+          <button type="button" class="dropdown-toggle" id="dropdownToggleBtn" aria-expanded="false" aria-haspopup="true">
+            Menu &#9662;
+          </button>
+          <div class="dropdown-menu" id="dropdownMenuList" role="menu">
+            <a href="#home" role="menuitem">Home <span>&rarr;</span></a>
+            <a href="#about" role="menuitem">About <span>&rarr;</span></a>
+            <a href="#services" role="menuitem">Services <span>&rarr;</span></a>
+            <a href="#signin" role="menuitem">Sign In / Register <span>&rarr;</span></a>
+            <div class="dropdown-divider"></div>
+            <a href="#terms" role="menuitem">Terms of Service <span>&rarr;</span></a>
+            <a href="#privacy" role="menuitem">Privacy Policy <span>&rarr;</span></a>
+            <a href="#contact" role="menuitem">Client Support <span>&rarr;</span></a>
+          </div>
+        </div>
+
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#services" data-nav="services">Services</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions" id="desktopAuthActions">
+        <a href="#signin" class="btn btn-ghost" onclick="setAuthTab('login')">Sign In</a>
+        <a href="#signin" class="btn btn-primary" onclick="setAuthTab('register')">Create Account</a>
+      </div>
+
+      <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#signin" onclick="setAuthTab('login')">Sign In</a>
+      <a href="#terms">Terms of Service</a>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#contact">Contact Support</a>
+      <a href="https://wa.me/2349122918163" target="_blank" rel="noopener noreferrer" style="color:#16a34a; font-weight:700;">WhatsApp @covelacare</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Active User Session Banner -->
+    <div class="container" style="padding-top: 20px;">
+      <div class="dashboard-panel" id="userDashboard">
+        <div>
+          <h3 style="margin:0 0 4px; font-size:1.25rem;" id="welcomeText">Welcome back!</h3>
+          <p style="margin:0; opacity:0.88; font-size:0.92rem;" id="userMetaText"></p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="#services" class="btn btn-primary" style="background:#0ea5e9;">Open Services &amp; Studio</a>
+          <button type="button" class="btn btn-danger" onclick="logoutUser()">Log Out</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAGE: HOME ================= -->
+    <div class="page-view active" id="page-home">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">AI Teaching + Graphics Design Studio</span>
+            <h1>Teach Smarter. Design Faster. All in One Global Workspace.</h1>
+            <p>
+              <strong>Kovela</strong> unites an AI-assisted digital learning platform with a browser-based graphics design canvas, editable SVG templates, and metered AI image generation built for educators, creators, and teams worldwide.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#signin" class="btn btn-primary" onclick="setAuthTab('register')">Start Free Account</a>
+              <a href="#services" class="btn btn-outline">Explore Services</a>
+              <a href="https://wa.me/2349122918163" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Chat on WhatsApp</a>
+            </div>
+            <div class="trust-row">
+              <span>&#10003; Mobile &amp; Desktop Ready</span>
+              <span>&#10003; Crisp Vector SVG Templates</span>
+              <span>&#10003; Dedicated Client Care</span>
+            </div>
+          </div>
+
+          <div class="studio-preview">
+            <div class="studio-topbar">
+              <div class="window-dots"><span></span><span></span><span></span></div>
+              <span>Kovela Canvas &mdash; 1080 &times; 1080 SVG</span>
+              <span style="color:#38bdf8;">Auto-saved</span>
+            </div>
+            <div class="studio-body">
+              <div class="canvas-mock">
+                <svg width="56" height="56" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="40" height="40" rx="10" fill="#2563EB"/>
+                  <path d="M12 10H16.5V19L24.5 10H30L21.5 19.5L30.5 30H24.5L16.5 20.5V30H12V10Z" fill="#FFFFFF"/>
+                  <circle cx="29" cy="11" r="3.5" fill="#10B981"/>
+                </svg>
+                <div style="font-weight:800; font-size:1.1rem; color:#0f172a;">Digital Design Workshop</div>
+                <div style="font-size:0.86rem; color:#475569;">Editable SVG hero slot &bull; Click to swap AI background</div>
+              </div>
+              <div class="layer-strip">
+                <span class="layer-chip">Layer 0: AI Backdrop</span>
+                <span class="layer-chip">Layer 1: Locked SVG Frame</span>
+                <span class="layer-chip">Layer 2: Editable Headline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <h2>Quick Directory &amp; Client Navigation</h2>
+            <p>Everything your learners and clients need, organized clearly with direct links.</p>
+          </div>
+          <div class="grid-3">
+            <div class="card">
+              <div class="badge-icon">01</div>
+              <h3>About Kovela</h3>
+              <p>Learn about our mission, global brand identity, and how we support educators and designers worldwide.</p>
+              <a href="#about" class="btn btn-outline" style="margin-top:16px;">Go to About &rarr;</a>
+            </div>
+            <div class="card">
+              <div class="badge-icon">02</div>
+              <h3>Services &amp; Pricing</h3>
+              <p>Explore our AI-powered teaching tools, SVG template library, graphics studio, and credit plans.</p>
+              <a href="#services" class="btn btn-outline" style="margin-top:16px;">View Services &rarr;</a>
+            </div>
+            <div class="card">
+              <div class="badge-icon">03</div>
+              <h3>Client Support</h3>
+              <p>Need help with a project or account? Reach our care team directly via email or WhatsApp.</p>
+              <a href="#contact" class="btn btn-outline" style="margin-top:16px;">Contact Us &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= PAGE: ABOUT ================= -->
+    <div class="page-view" id="page-about">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home">Home</a> / About</div>
+          <h1>About Kovela</h1>
+          <p>Empowering educators, digital designers, and creative teams with accessible AI teaching tools and scalable vector graphics workflows.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container grid-2" style="align-items:center;">
+          <div>
+            <span class="eyebrow">Our Mission</span>
+            <h2 style="margin:0 0 12px; font-size:2rem; color:var(--bg-dark);">Built for Global Digital Creators</h2>
+            <p style="color:var(--text-muted); margin-bottom:16px;">
+              <strong>Kovela</strong> was created to close the gap between learning design concepts and executing production-ready visuals. Instead of switching between separate course portals and heavy desktop editors, students and instructors collaborate inside one clean, responsive browser environment.
+            </p>
+            <p style="color:var(--text-muted); margin-bottom:18px;">
+              Public inquiries and legal correspondence can reference <strong>hello@kovela.com</strong>, while client notifications and active support requests are routed directly to our care desk for fast turnaround.
+            </p>
+            <div class="swatch-row">
+              <div class="swatch"><span class="swatch-color" style="background:#0F172A;"></span> Deep Slate #0F172A</div>
+              <div class="swatch"><span class="swatch-color" style="background:#2563EB;"></span> Kovela Blue #2563EB</div>
+              <div class="swatch"><span class="swatch-color" style="background:#0EA5E9;"></span> Studio Cyan #0EA5E9</div>
+              <div class="swatch"><span class="swatch-color" style="background:#10B981;"></span> Signal Green #10B981</div>
+            </div>
+          </div>
+          <div class="card" style="text-align:center;">
+            <svg width="110" height="110" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:12px;">
+              <rect width="40" height="40" rx="10" fill="#0F172A"/>
+              <path d="M12 10H16.5V19L24.5 10H30L21.5 19.5L30.5 30H24.5L16.5 20.5V30H12V10Z" fill="#FFFFFF"/>
+              <circle cx="29" cy="11" r="3.5" fill="#0EA5E9"/>
+            </svg>
+            <h3>Kovela Brand Mark</h3>
+            <p>Scalable SVG identity designed for clarity across desktop displays, mobile screens, and print exports.</p>
+            <div style="margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <a href="#services" class="btn btn-primary">Explore Services</a>
+              <a href="#contact" class="btn btn-outline">Contact Support</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= PAGE: SERVICES ================= -->
+    <div class="page-view" id="page-services">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home">Home</a> / Services</div>
+          <h1>Services &amp; Credit Plans</h1>
+          <p>Structured digital teaching, browser-based SVG graphics editing, and metered AI image generation.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="grid-3">
+            <div class="card">
+              <div class="badge-icon">01</div>
+              <h3>Digital Teaching Platform</h3>
+              <p>Organize course modules, video lessons, PDFs, quizzes, and syllabus-scoped AI tutoring in one dashboard.</p>
+            </div>
+            <div class="card">
+              <div class="badge-icon">02</div>
+              <h3>Graphics Design Studio</h3>
+              <p>Layer-based browser canvas with editable textboxes, locked brand frames, and crisp PNG/PDF exports.</p>
+            </div>
+            <div class="card">
+              <div class="badge-icon">03</div>
+              <h3>Global SVG Templates</h3>
+              <p>Ready-to-use 1:1 social posts, 16:9 slide decks, and 3:4 print posters built for safe multi-device editing.</p>
+            </div>
+          </div>
+
+          <div class="section-header" style="margin-top:56px;">
+            <h2>Simple, Metered Plans</h2>
+            <p>Start free with daily AI design credits and upgrade as your classroom or studio grows.</p>
+          </div>
+          <div class="grid-3">
+            <div class="card">
+              <h3>Starter (Free)</h3>
+              <div style="font-size:2rem; font-weight:800; margin:10px 0;">$0<span style="font-size:0.9rem; font-weight:500; color:var(--text-muted);">/mo</span></div>
+              <p>Core lessons, 25 AI image credits/month, and standard SVG templates.</p>
+              <a href="#signin" class="btn btn-outline" style="width:100%; margin-top:18px;" onclick="setAuthTab('register')">Get Started</a>
+            </div>
+            <div class="card" style="border-color: var(--brand-primary); box-shadow: var(--shadow-md);">
+              <h3>Creator Pro</h3>
+              <div style="font-size:2rem; font-weight:800; margin:10px 0; color:var(--brand-primary);">$19<span style="font-size:0.9rem; font-weight:500; color:var(--text-muted);">/mo</span></div>
+              <p>250 AI image credits/month, unwatermarked exports, full template library, and AI tutor access.</p>
+              <a href="#signin" class="btn btn-primary" style="width:100%; margin-top:18px;" onclick="setAuthTab('register')">Choose Pro</a>
+            </div>
+            <div class="card">
+              <h3>Academy Team</h3>
+              <div style="font-size:2rem; font-weight:800; margin:10px 0;">$59<span style="font-size:0.9rem; font-weight:500; color:var(--text-muted);">/mo</span></div>
+              <p>Instructor roles, shared brand kits, custom SVG uploads, and pooled credits for up to 50 learners.</p>
+              <a href="#contact" class="btn btn-outline" style="width:100%; margin-top:18px;">Contact Sales</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= PAGE: SIGN IN / REGISTER ================= -->
+    <div class="page-view" id="page-signin">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home">Home</a> / Sign In</div>
+          <h1>Sign In or Create an Account</h1>
+          <p>Access your courses, saved SVG designs, and AI generation credits.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container" style="max-width:480px;">
+          <div class="card">
+            <div class="tab-row">
+              <button type="button" class="tab-btn active" id="tabLogin" onclick="setAuthTab('login')">Sign In</button>
+              <button type="button" class="tab-btn" id="tabRegister" onclick="setAuthTab('register')">Register</button>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+              <div class="form-group">
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" required placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required placeholder="Enter password" />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+              <div class="form-feedback" id="loginFeedback"></div>
+            </form>
+
+            <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
+              <div class="form-group">
+                <label for="regName">Full Name</label>
+                <input type="text" id="regName" required placeholder="Jane Doe" />
+              </div>
+              <div class="form-group">
+                <label for="regEmail">Email Address</label>
+                <input type="email" id="regEmail" required placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="regRole">Account Role</label>
+                <select id="regRole">
+                  <option value="Student">Student / Designer</option>
+                  <option value="Instructor">Instructor / Educator</option>
+                  <option value="Admin">Studio Admin</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="regPassword">Password (min 6 characters)</label>
+                <input type="password" id="regPassword" minlength="6" required placeholder="Create a password" />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Create Free Account</button>
+              <div class="form-feedback" id="registerFeedback"></div>
+            </form>
+          </div>
+          <p style="text-align:center; font-size:0.86rem; color:var(--text-muted); margin-top:16px;">
+            By signing in, you agree to our <a href="#terms" style="color:var(--brand-primary); font-weight:600;">Terms of Service</a> and <a href="#privacy" style="color:var(--brand-primary); font-weight:600;">Privacy Policy</a>.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= PAGE: TERMS OF SERVICE ================= -->
+    <div class="page-view" id="page-terms">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home">Home</a> / Terms of Service</div>
+          <h1>Terms of Service</h1>
+          <p>Effective Date: December 28, 2026 &bull; Kovela Studio</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="legal-content">
+            <h2>1. Acceptance of Terms</h2>
+            <p>By accessing or using the Kovela website, digital teaching modules, or browser-based graphics design studio, you agree to be bound by these Terms of Service and all applicable laws.</p>
+
+            <h2>2. Accounts &amp; Roles</h2>
+            <p>Users may register as Students, Instructors, or Studio Admins. You are responsible for maintaining the confidentiality of your account credentials and for all activity conducted under your account.</p>
+
+            <h2>3. Use of SVG Templates &amp; AI Credits</h2>
+            <ul>
+              <li>Master SVG templates remain the intellectual property of Kovela Studio or their respective licensors.</li>
+              <li>You receive a license to customize templates and export completed graphics for personal, educational, or commercial projects according to your active plan tier.</li>
+              <li>AI image generation credits are metered per request and may not be resold or abused with automated scripts.</li>
+            </ul>
+
+            <h2>4. Prohibited Conduct</h2>
+            <p>You may not use Kovela to distribute unlawful content, infringe third-party copyrights, attempt unauthorized access to other users' files, or disrupt platform availability.</p>
+
+            <h2>5. Contact &amp; Legal Notices</h2>
+            <p>Public legal contact: <strong>hello@kovela.com</strong>. To submit a client notification or request support directly, visit our <a href="#contact" style="color:var(--brand-primary); font-weight:600;">Contact Support page</a> or message us on WhatsApp at <a href="https://wa.me/2349122918163" target="_blank" rel="noopener noreferrer" style="color:#16a34a; font-weight:600;">@covelacare</a>.</p>
+
+            <div style="margin-top:28px; display:flex; gap:12px; flex-wrap:wrap;">
+              <a href="#home" class="btn btn-outline">&larr; Back to Home</a>
+              <a href="#privacy" class="btn btn-primary">Read Privacy Policy &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= PAGE: PRIVACY POLICY ================= -->
+    <div class="page-view" id="page-privacy">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home">Home</a> / Privacy Policy</div>
+          <h1>Privacy Policy</h1>
+          <p>Effective Date: December 28, 2026 &bull; Kovela Studio</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="legal-content">
+            <h2>1. Information We Collect</h2>
+            <p>We collect information you provide directly when creating an account (name, email address, role), saving design projects, or contacting our client care team.</p>
+
+            <h2>2. How We Use Information</h2>
+            <ul>
+              <li>To authenticate users and deliver role-based access to courses and saved graphics.</li>
+              <li>To meter AI generation credits and prevent misuse.</li>
+              <li>To respond to client inquiries, notifications, and support requests.</li>
+            </ul>
+
+            <h2>3. Client Notifications &amp; Third-Party Services</h2>
+            <p>When you submit a support request through our contact form, your message is redirected to our active support desk so our team can respond promptly. We do not sell your personal information to third parties.</p>
+
+            <h2>4. Data Security &amp; Retention</h2>
+            <p>We use reasonable technical and organizational safeguards to protect user accounts and project assets. You may request deletion of your account data at any time.</p>
+
+            <h2>5. Privacy Contact</h2>
+            <p>Public contact email: <strong>hello@kovela.com</strong>. For immediate assistance, use our <a href="#contact" style="color:var(--brand-primary); font-weight:600;">Contact page</a> or chat via WhatsApp (<a href="https://wa.me/2349122918163" target="_blank" rel="noopener noreferrer" style="color:#16a34a; font-weight:600;">@covelacare</a>).</p>
+
+            <div style="margin-top:28px; display:flex; gap:12px; flex-wrap:wrap;">
+              <a href="#home" class="btn btn-outline">&larr; Back to Home</a>
+              <a href="#terms" class="btn btn-primary">Read Terms of Service &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= PAGE: CONTACT & CLIENT SUPPORT ================= -->
+    <div class="page-view" id="page-contact">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home">Home</a> / Contact</div>
+          <h1>Contact &amp; Client Support</h1>
+          <p>Reach Kovela public relations or send a direct message to our client care desk.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container grid-2">
+          <div class="card">
+            <h3>Public Contact &amp; Legal Info</h3>
+            <p style="margin-bottom:16px;">For official public inquiries, press, and legal notices, our published address is:</p>
+            <p style="font-size:1.05rem; font-weight:700; color:var(--bg-dark); margin-bottom:20px;">
+              hello@kovela.com
+            </p>
+            <h3>Instant WhatsApp Support</h3>
+            <p style="margin-bottom:14px;">Need a quick response from our team? Message <strong>@covelacare</strong> directly on WhatsApp:</p>
+            <a href="https://wa.me/2349122918163" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              Open WhatsApp (+234 912 291 8163)
+            </a>
+          </div>
+
+          <div class="card">
+            <h3>Send a Client Message</h3>
+            <p style="margin-bottom:16px;">Messages submitted here are automatically routed to our client care inbox for fast handling.</p>
+            <form id="contactForm" onsubmit="handleContactSubmit(event)">
+              <div class="form-group">
+                <label for="contactName">Your Name</label>
+                <input type="text" id="contactName" required placeholder="Full Name" />
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Your Email</label>
+                <input type="email" id="contactEmail" required placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="contactSubject">Subject</label>
+                <input type="text" id="contactSubject" required placeholder="Course access, Design help, Billing..." />
+              </div>
+              <div class="form-group">
+                <label for="contactMessage">Message</label>
+                <textarea id="contactMessage" required placeholder="How can we help you?"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+              <div class="form-feedback" id="contactFeedback"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; color:#fff; font-weight:800; font-size:1.25rem; margin-bottom:12px;">
+            <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="10" fill="#2563EB"/>
+              <path d="M12 10H16.5V19L24.5 10H30L21.5 19.5L30.5 30H24.5L16.5 20.5V30H12V10Z" fill="#FFFFFF"/>
+              <circle cx="29" cy="11" r="3.5" fill="#10B981"/>
+            </svg>
+            Kovela
+          </div>
+          <p style="font-size:0.9rem; color:#94a3b8; max-width:280px;">AI-powered digital teaching and browser-based graphics design built for global creators.</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#signin">Sign In / Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#terms">Terms of Service</a></li>
+            <li><a href="#privacy">Privacy Policy</a></li>
+            <li><a href="#contact">Client Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Public Contact Info</h4>
+          <ul>
+            <li><a href="#contact">hello@kovela.com</a></li>
+            <li><a href="https://wa.me/2349122918163" target="_blank" rel="noopener noreferrer">WhatsApp: @covelacare</a></li>
+            <li><a href="https://wa.me/2349122918163" target="_blank" rel="noopener noreferrer">+234 912 291 8163</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Kovela Studio. All rights reserved.</span>
+        <span>Public Contact: hello@kovela.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const USERS_KEY = 'kovela_demo_users_v2';
+    const SESSION_KEY = 'kovela_demo_session_v2';
+    const CARE_EMAIL = 'covelacare@gmail.com';
+    const VALID_PAGES = ['home', 'about', 'services', 'signin', 'terms', 'privacy', 'contact'];
+
+    /* ===== Dropdown Menu Logic ===== */
+    const dropdownBtn = document.getElementById('dropdownToggleBtn');
+    const dropdownMenu = document.getElementById('dropdownMenuList');
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    dropdownBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const isOpen = dropdownMenu.classList.toggle('open');
+      dropdownBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    dropdownMenu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) {
+        dropdownMenu.classList.remove('open');
+        dropdownBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    mobileBtn.addEventListener('click', function () {
+      mobileDrawer.classList.toggle('open');
+    });
+
+    mobileDrawer.addEventListener('click', function (e) {
+      if (e.target.closest('a')) {
+        mobileDrawer.classList.remove('open');
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#mainDropdown')) {
+        dropdownMenu.classList.remove('open');
+        dropdownBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    /* ===== Hash Page Router ===== */
+    function renderRoute() {
+      let route = (window.location.hash || '#home').replace('#', '').toLowerCase();
+      if (!VALID_PAGES.includes(route)) {
+        route = 'home';
+      }
+
+      VALID_PAGES.forEach(function (page) {
+        const el = document.getElementById('page-' + page);
+        if (el) {
+          el.classList.toggle('active', page === route);
+        }
+      });
+
+      document.querySelectorAll('.primary-menu a[data-nav]').forEach(function (link) {
+        link.classList.toggle('active-link', link.getAttribute('data-nav') === route);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', renderRoute);
+
+    /* ===== Auth Logic ===== */
+    function setAuthTab(tab) {
+      const isLogin = tab !== 'register';
+      document.getElementById('tabLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+      document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
+    }
+
+    function getUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const role = document.getElementById('regRole').value;
+      const password = document.getElementById('regPassword').value;
+      const feedback = document.getElementById('registerFeedback');
+
+      const users = getUsers();
+      if (users.some(function (u) { return u.email === email; })) {
+        feedback.className = 'form-feedback error';
+        feedback.textContent = 'An account with this email already exists.';
+        return;
+      }
+
+      const newUser = { name: name, email: email, role: role, password: password, credits: 25 };
+      users.push(newUser);
+      saveUsers(users);
+      localStorage.setItem(SESSION_KEY, JSON.stringify(newUser));
+
+      feedback.className = 'form-feedback success';
+      feedback.textContent = 'Account created! Redirecting to home...';
+      setTimeout(function () {
+        renderSession();
+        window.location.hash = '#home';
+      }, 600);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      const feedback = document.getElementById('loginFeedback');
+
+      const users = getUsers();
+      const user = users.find(function (u) {
+        return u.email === email && u.password === password;
+      });
+
+      if (!user) {
+        feedback.className = 'form-feedback error';
+        feedback.textContent = 'Invalid email or password. Try registering first.';
+        return;
+      }
+
+      localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+      feedback.className = 'form-feedback success';
+      feedback.textContent = 'Signed in! Redirecting to home...';
+      setTimeout(function () {
+        renderSession();
+        window.location.hash = '#home';
+      }, 500);
+    }
+
+    function logoutUser() {
+      localStorage.removeItem(SESSION_KEY);
+      renderSession();
+    }
+
+    function renderSession() {
+      const raw = localStorage.getItem(SESSION_KEY);
+      const dashboard = document.getElementById('userDashboard');
+      const desktopActions = document.getElementById('desktopAuthActions');
+
+      if (raw) {
+        const user = JSON.parse(raw);
+        dashboard.classList.add('active');
+        document.getElementById('welcomeText').textContent = 'Welcome back, ' + user.name + '!';
+        document.getElementById('userMetaText').textContent =
+          'Role: ' + user.role + ' • Email: ' + user.email + ' • AI Credits: ' + (user.credits || 25) + ' remaining';
+        desktopActions.innerHTML =
+          '<span style="font-size:0.9rem; font-weight:600; color:#0f172a; margin-right:6px;">Hi, ' + user.name.split(' ')[0] + '</span>' +
+          '<button type="button" class="btn btn-danger" onclick="logoutUser()">Log Out</button>';
+      } else {
+        dashboard.classList.remove('active');
+        desktopActions.innerHTML =
+          '<a href="#signin" class="btn btn-ghost" onclick="setAuthTab(\'login\')">Sign In</a>' +
+          '<a href="#signin" class="btn btn-primary" onclick="setAuthTab(\'register\')">Create Account</a>';
+      }
+    }
+
+    /* ===== Contact Form Redirect to covelacare@gmail.com ===== */
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const subject = document.getElementById('contactSubject').value.trim();
+      const message = document.getElementById('contactMessage').value.trim();
+      const feedback = document.getElementById('contactFeedback');
+
+      const body =
+        'Client Name: ' + name + '\n' +
+        'Client Email: ' + email + '\n\n' +
+        'Message:\n' + message;
+
+      const mailtoUrl =
+        'mailto:' + CARE_EMAIL +
+        '?subject=' + encodeURIComponent('[Kovela Client Support] ' + subject) +
+        '&body=' + encodeURIComponent(body);
+
+      feedback.className = 'form-feedback success';
+      feedback.textContent = 'Opening your email app to notify our client care team...';
+      window.location.href = mailtoUrl;
+    }
+
+    /* Init */
+    renderSession();
+    renderRoute();
+  </script>
+</body>
+</html>
